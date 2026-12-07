@@ -1,0 +1,561 @@
+.growth-screen .growth-view-tabs {
+  margin-top: 16px;
+}
+.achievement-stack {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.growth-screen .achievement-stack {
+  margin-top: 12px;
+}
+.app-shell
+  .achievement-stack
+  > :is(.driver-summary, .achievement, .small-note, .achievement-stack) {
+  margin: 0;
+}
+.app-shell .achievement-stack > .driver-summary,
+.achievement-panel,
+.saved-completion-count {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  background: var(--color-panel);
+}
+.achievement-panel,
+.achievement-goals {
+  display: grid;
+  gap: 12px;
+}
+.app-shell .achievement-panel-header,
+.achievement-goal > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+}
+.app-shell .achievement-heading {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+.achievement-catalog-link {
+  min-height: 44px;
+  margin: -7px 0;
+  color: var(--color-route);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.achievement-goal {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+}
+.achievement-goal + .achievement-goal {
+  border-top: 1px solid var(--color-line);
+  padding-top: 12px;
+}
+.achievement-goal span {
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+.achievement-goal progress {
+  display: block;
+  width: 100%;
+  height: 7px;
+  appearance: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-mist);
+}
+.achievement-goal progress::-webkit-progress-bar {
+  background: var(--color-mist);
+}
+.achievement-goal progress::-webkit-progress-value {
+  border-radius: var(--radius-pill);
+  background: var(--color-route);
+}
+.achievement-goal progress::-moz-progress-bar {
+  border-radius: var(--radius-pill);
+  background: var(--color-route);
+}
+@media (forced-colors: active) {
+  .achievement-goal progress {
+    appearance: auto;
+  }
+}
+.app-shell .achievement-catalog > header {
+  justify-content: flex-start;
+}
+.achievement-catalog > .record-tabs {
+  margin: 12px 0 16px;
+}
+.member-xp-rules {
+  margin: 0;
+}
+.member-xp-rules > div + div {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-line);
+}
+.member-xp-rules dt {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.member-xp-rules dt strong {
+  color: var(--color-route);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.member-xp-rules dd {
+  margin: 4px 0 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+.member-xp-exceptions li {
+  color: var(--color-muted);
+  line-height: 1.55;
+  word-break: keep-all;
+}
+.achievement-section-divider {
+  height: 0;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid #d9dde2;
+}
+.achievement-category {
+  padding: 0 14px;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: var(--color-panel);
+}
+.achievement-category summary {
+  align-content: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.achievement-category li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--color-line);
+  font-size: 13px;
+}
+.achievement-category li small {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+.achievement-category li > span {
+  flex-shrink: 0;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+.achievement-category > .small-note {
+  margin: 0 0 12px;
+}
+.achievement-category > .achievement-catalog-link {
+  display: block;
+  margin: 0;
+  text-align: left;
+}
+.achievement-panel > .small-note {
+  margin: 0;
+}
+.saved-completion-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+.saved-completion-count dd {
+  margin: 0;
+  color: var(--color-route);
+  font-size: 17px;
+  white-space: nowrap;
+}
+.growth-screen .member-history-screen {
+  padding-inline: 0;
+}
+.achievement-notice-region {
+  position: fixed;
+  inset: max(10px, env(safe-area-inset-top)) 12px auto;
+  z-index: 1200;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.achievement-notice {
+  max-width: 100%;
+  padding: 5px 10px;
+  border: 1px solid #d5ebfa;
+  border-radius: var(--radius-pill);
+  background: #eaf7ff;
+  color: #171717;
+  box-shadow: 0 2px 8px rgb(19 45 86 / 9%);
+  font-size: 12px;
+  font-weight: 400;
+  text-align: center;
+  animation: achievement-notice-out 0.7s ease-out 1.5s forwards;
+}
+@keyframes achievement-notice-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .achievement-notice {
+    animation: none;
+  }
+}
+.app-shell .guidance-end-button {
+  color: var(--color-error);
+  background: #fff2f0;
+}
+.trip-history {
+  margin-top: 16px;
+}
+.trip-history > .small-note {
+  margin: 0 0 14px;
+}
+.trip-history-day + .trip-history-day {
+  margin-top: 22px;
+}
+.growth-screen .trip-history-day h2 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: #4e5968;
+}
+.trip-history-day ul {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+}
+.trip-history-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  color: var(--color-ink);
+  background: var(--color-panel);
+  text-align: left;
+  box-shadow: var(--surface-shadow);
+}
+.trip-history-info {
+  display: grid;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+}
+.trip-history-top,
+.trip-history-metrics {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+}
+.trip-history-top time,
+.trip-history-metrics {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #4e5968;
+}
+.trip-history-source {
+  padding: 2px 7px;
+  border-radius: 12px;
+  background: #f2f4f6;
+  color: #4e5968;
+  font-size: 11px;
+  font-weight: 650;
+}
+.trip-history-source[data-source="REPLAY"] {
+  background: #edf4ff;
+  color: #29578b;
+}
+.trip-history-source[data-source="LIVE"] {
+  background: #e9f6ef;
+  color: #24634a;
+}
+.trip-history-route {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.trip-history-place {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.trip-history-place:first-child {
+  max-width: 47%;
+}
+.trip-history-xp {
+  color: #1b64da;
+  font-weight: 650;
+}
+.trip-history-chevron {
+  flex-shrink: 0;
+  font-size: 22px;
+  color: #6b7684;
+}
+@media (hover: hover) {
+  .trip-history-row:hover {
+    background: #f4f8ff;
+  }
+}
+.trip-history-row:active {
+  background: var(--color-route-soft);
+}
+
+.growth-screen,
+.member-history-overview {
+  --catalog-accent: #2456af;
+  --catalog-quiet: #546173;
+  --catalog-line: #e3e8ed;
+}
+.app-shell .growth-screen .growth-view-tabs {
+  margin: 14px 0 18px;
+  border-color: var(--catalog-line);
+}
+.growth-screen .growth-view-tabs button {
+  min-height: 46px;
+  font-weight: 600;
+  color: var(--catalog-quiet);
+}
+.growth-screen .growth-view-tabs button[aria-selected="true"] {
+  color: var(--catalog-accent);
+  border-color: currentColor;
+}
+.app-shell .growth-overview {
+  margin: 0;
+  gap: 12px;
+}
+.app-shell .growth-overview > .growth-overview-hero,
+.history-count-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 19px 20px;
+  border: 0;
+  border-radius: 21px;
+  background: #ebf3ff;
+  box-shadow: none;
+}
+.growth-avatar-level {
+  color: var(--catalog-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+.app-shell .growth-overview-hero h2 {
+  margin: 3px 0 8px;
+  font-size: 23px;
+  font-weight: 720;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+.growth-overview-hero .growth-xp-total,
+.member-history-overview .saved-completion-count dd {
+  color: #191f28;
+  font-size: 28px;
+  font-weight: 740;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.growth-xp-total small {
+  font-size: 16px;
+  font-weight: 650;
+}
+.growth-overview-hero .growth-next-stage {
+  color: var(--catalog-quiet);
+  font-size: 13px;
+  margin: 4px 0 0;
+}
+.app-shell .growth-overview-hero img.context-mascot {
+  flex: 0 0 auto;
+  width: clamp(76px, 22vw, 90px);
+  height: clamp(76px, 22vw, 90px);
+  object-fit: contain;
+  image-rendering: pixelated;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+}
+.growth-overview .achievement-panel {
+  gap: 13px;
+  border-color: var(--catalog-line);
+  box-shadow: none;
+  padding: 14px 17px 17px;
+}
+.growth-overview .achievement-goal + .achievement-goal {
+  border: 0;
+  padding: 0;
+}
+.growth-overview .achievement-goal {
+  gap: 5px;
+}
+.growth-overview .achievement-goal span {
+  color: var(--catalog-quiet);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.growth-overview .achievement-goal progress {
+  height: 5px;
+  background: #e6ecf3;
+}
+.growth-overview .achievement-goal progress::-webkit-progress-bar {
+  background: #e6ecf3;
+}
+.growth-overview .achievement-goal progress::-webkit-progress-value {
+  background: #789ccf;
+}
+.growth-overview
+  .achievement-goal:first-child
+  progress::-webkit-progress-value {
+  background: var(--catalog-accent);
+}
+.growth-overview .achievement-goal progress::-moz-progress-bar {
+  background: #789ccf;
+}
+.growth-overview .achievement-goal:first-child progress::-moz-progress-bar {
+  background: var(--catalog-accent);
+}
+.growth-overview .achievement-section-divider {
+  margin: 4px 0;
+}
+.growth-overview .achievement-catalog-link {
+  color: var(--catalog-accent);
+}
+.growth-overview .catalog-earned-more {
+  display: block;
+}
+.growth-overview > .small-note {
+  color: var(--catalog-quiet);
+}
+
+.growth-screen .member-history-overview {
+  padding: 0;
+}
+.growth-screen .member-history-overview > .member-history-header {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.history-count-summary {
+  min-height: 102px;
+}
+.member-history-overview .saved-completion-count {
+  display: grid;
+  justify-content: start;
+  align-content: center;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.member-history-overview .saved-completion-count dt {
+  color: var(--catalog-accent);
+  font-size: 13px;
+}
+.history-count-summary > span {
+  flex: 0 0 54px;
+  display: grid;
+  height: 54px;
+  place-items: center;
+  border-radius: 50%;
+  color: #426da9;
+  background: #dceafd;
+}
+.member-history-overview .history-list-title {
+  margin: 23px 0 10px;
+  font-size: 17px;
+  font-weight: 730;
+  letter-spacing: -0.025em;
+}
+.member-history-overview .member-history-list {
+  margin: 0 0 18px;
+  gap: 0;
+}
+.member-history-overview .member-history-list:not(:empty) {
+  padding-inline: 16px;
+  border: 1px solid var(--catalog-line);
+  border-radius: 18px;
+  background: white;
+}
+.member-history-overview .member-history-list li + li {
+  border-top: 1px solid var(--catalog-line);
+}
+.member-history-overview .trip-history-row {
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  padding: 15px 1px;
+  gap: 12px;
+}
+.member-history-overview .trip-history-row:is(:active, :focus-visible) {
+  background: #edf4ff;
+}
+.member-history-overview .trip-history-info {
+  gap: 4px;
+}
+.member-history-overview .trip-history-top {
+  justify-content: space-between;
+  gap: 3px 10px;
+}
+.member-history-overview .trip-history-info time,
+.member-history-overview .trip-history-metrics {
+  color: var(--catalog-quiet);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.member-history-overview .trip-history-xp {
+  color: var(--catalog-quiet);
+  font-size: 14px;
+  font-weight: 650;
+}
+.member-history-overview .trip-history-xp[data-awarded="true"] {
+  color: var(--catalog-accent);
+}
+.member-history-overview .trip-history-chevron {
+  color: #6c7c8f;
+}

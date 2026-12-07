@@ -1,0 +1,23 @@
+공용 서버 운영 방법
+
+작업 폴더에서 START_TEAM_PREVIEW.ps1 실행: 서버와 HTTPS 연결을 켭니다. 이미 켜져 있으면 기존 주소를 유지합니다.
+최신 주소: share/server-url.txt
+팀원용 APK: share/DriveUp-0.2.0-team-preview.apk
+개별 접속 정보: private/최연욱_앱접속.txt, private/김동현_앱접속.txt, private/양현경_앱접속.txt
+팀원에게 APK와 본인 접속 정보 파일만 전달합니다. private 폴더 전체를 공유하지 않습니다.
+
+서버 수정: backend/app 소스를 저장하면 개발용 서버가 자동으로 다시 읽습니다.
+완성도 안내 수정: preview-status.json의 server_version, updated_at, summary를 실제 확인된 내용으로 갱신합니다.
+팀원은 앱 [업데이트 확인]을 누르거나 해당 기능을 다시 실행합니다.
+
+앱 수정: Android 코드 수정 후 versionCode를 올리고 versionName도 갱신합니다.
+BUILD_TEAM_APK.ps1 실행 후 생성된 APK를 팀원에게 전달합니다.
+preview-status.json의 latest_app_version_code/name을 실제 배포한 APK 버전으로 맞춥니다.
+동일한 서명 키로 빌드해야 기존 앱 위에 업데이트 설치할 수 있습니다. 현재 PC의 디버그 키를 변경하거나 삭제하지 않습니다.
+
+종료: STOP_TEAM_PREVIEW.ps1
+PC 종료/절전/인터넷 끊김 시 팀 접속이 중단됩니다.
+현재 Cloudflare 개발용 임시 주소는 연결 프로그램을 새로 시작하면 바뀔 수 있습니다.
+주소가 바뀌면 START_TEAM_PREVIEW.ps1이 최신 주소와 개별 접속 파일을 다시 기록합니다.
+로그인·GPS·실제 운전 데이터가 없는 팀 개발용 예시 서버입니다. 정식 회원 인증/실제 지도/내비게이션은 별도 개발 대상입니다.
+공식 안내: https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/

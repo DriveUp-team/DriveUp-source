@@ -1,0 +1,34 @@
+{
+  "tool": "Built-in image_gen",
+  "reference": "../mascot.png",
+  "prompts": [
+    {
+      "name": "search",
+      "prompt": "Use case: illustration-story. Create one transparent PNG app mascot asset using the supplied image as CHARACTER AND PIXEL ART STYLE REFERENCE. Same yellow baby chick, single swept head feather, large shiny black pixel eyes with white square highlights, orange beak, dark chunky pixel outline, yellow golden block shading. Crisp square pixel art, not vector, not smooth cartoon. Keep identity consistent. No car, no road, no background, no text, no watermark. Full subject centered, square canvas, 12% transparent margins, clear silhouette legible at 100px. The chick stands holding an unfolded small pale blue route map in both wings, looking curious and ready to help find a destination. Full body with tiny orange feet."
+    },
+    {
+      "name": "celebrate",
+      "prompt": "Use case: illustration-story. Create one transparent PNG app mascot asset using the supplied image as CHARACTER AND PIXEL ART STYLE REFERENCE. Same yellow baby chick, single swept head feather, large shiny black pixel eyes with white square highlights, orange beak, dark chunky pixel outline, yellow golden block shading. Crisp square pixel art, not vector, not smooth cartoon. Keep identity consistent. No car, no road, no background, no text, no watermark. Full subject centered, square canvas, 12% transparent margins, clear silhouette legible at 100px. The chick joyfully raises both wings, closed happy crescent eyes, holding a small blue finish flag in one wing, with three tiny gold pixel sparkle accents. Full body with orange feet. Celebrate completing a drive."
+    },
+    {
+      "name": "growth",
+      "prompt": "Use case: illustration-story. Create one transparent PNG app mascot asset using the supplied image as CHARACTER AND PIXEL ART STYLE REFERENCE. Same yellow baby chick, single swept head feather, large shiny black pixel eyes with white square highlights, orange beak, dark chunky pixel outline, yellow golden block shading. Crisp square pixel art, not vector, not smooth cartoon. Keep identity consistent. No car, no road, no background, no text, no watermark. Full subject centered, square canvas, 12% transparent margins, clear silhouette legible at 100px. The chick proudly holds a small golden star trophy with a blue base in its wings, confident warm expression. Full body with tiny orange feet. For a driving progress and achievements screen."
+    },
+    {
+      "name": "profile",
+      "prompt": "Use case: illustration-story. Create one transparent PNG app mascot asset using the supplied image as CHARACTER AND PIXEL ART STYLE REFERENCE. Same yellow baby chick, single swept head feather, large shiny black pixel eyes with white square highlights, orange beak, dark chunky pixel outline, yellow golden block shading. Crisp square pixel art, not vector, not smooth cartoon. Keep identity consistent. No car, no road, no background, no text, no watermark. Full subject centered, square canvas, 12% transparent margins, clear silhouette legible at 100px. Friendly front-facing head-and-shoulders portrait of the same chick waving one small wing hello, open shiny black eyes. No accessories, no circle container. For a personal profile avatar."
+    },
+    {
+      "name": "empty",
+      "prompt": "Use case: illustration-story. One transparent PNG mascot asset, same character as reference: yellow baby chick with single swept head feather, huge black eyes with square white highlights, orange beak, golden square pixel shading, chunky dark pixel outline. Match original crisp square PIXEL ART style, NOT smooth cartoon/vector. Full body centered, tiny orange feet, 12% clear padding around subject. Transparent background. No car, no road, no text or watermarks. The chick gently tilts its head and holds a small magnifying glass up beside its eye, with its other wing resting at its side. Curious rather than distressed. For no search results and empty travel history."
+    },
+    {
+      "name": "retry",
+      "prompt": "Use case: illustration-story. One transparent PNG mascot asset, same character as reference: yellow baby chick with single swept head feather, huge black eyes with square white highlights, orange beak, golden square pixel shading, chunky dark pixel outline. Match original crisp square PIXEL ART style, NOT smooth cartoon/vector. Full body centered, tiny orange feet, 12% clear padding around subject. Transparent background. No car, no road, no text or watermarks. The chick holds a small disconnected blue cable plug in one wing and raises its other wing with a reassuring expression. For temporary network failure and retry, not panic or crying."
+    },
+    {
+      "name": "prepare",
+      "prompt": "Use case: illustration-story. One transparent PNG mascot asset, same character as reference: yellow baby chick with single swept head feather, huge black eyes with square white highlights, orange beak, golden square pixel shading, chunky dark pixel outline. Match original crisp square PIXEL ART style, NOT smooth cartoon/vector. Full body centered, tiny orange feet, 12% clear padding around subject. Transparent background. No car, no road, no text or watermarks. The chick holds a pale blue clipboard with two simple blue check marks, thoughtfully inspecting it. For checking route readiness and preparing settings. Do not add letters or numbers."
+    }
+  ]
+}

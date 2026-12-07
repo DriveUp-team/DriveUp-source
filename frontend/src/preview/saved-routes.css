@@ -1,0 +1,110 @@
+.saved-routes-preview {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+  gap: 18px 24px;
+  color: #292929;
+}
+.saved-routes-preview > header {
+  grid-column: 1 / -1;
+}
+.saved-routes-preview h1 {
+  font-size: 23px;
+  font-weight: 700;
+}
+.saved-routes-preview header p,
+.saved-routes-note {
+  margin-top: 5px;
+  color: #62685f;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.saved-routes-map-panel {
+  min-width: 0;
+}
+.saved-routes-view {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.saved-routes-view button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: white;
+  font-size: 12px;
+}
+.saved-routes-view button[aria-pressed="true"] {
+  background: #2455af;
+  color: white;
+}
+.saved-routes-view button:disabled {
+  color: #94988e;
+  cursor: not-allowed;
+}
+.saved-routes-map {
+  height: 530px;
+  border: 1px solid #dce0d6;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #f5f6ef;
+}
+.saved-route-coordinates {
+  width: 100%;
+  height: 100%;
+}
+.saved-route-coordinates [role="button"] {
+  cursor: pointer;
+  pointer-events: stroke;
+}
+.saved-route-coordinates [role="button"]:focus-visible {
+  stroke: #f2b53f;
+}
+.saved-routes-cards {
+  min-width: 0;
+  padding-top: 50px;
+}
+.saved-routes-action {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  border-radius: 16px;
+  background: #3466c3;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+.saved-routes-action:disabled {
+  opacity: 0.5;
+}
+.saved-routes-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-size: 13px;
+  color: #53667e;
+  margin-top: 4px;
+}
+@media (max-width: 780px) {
+  .saved-routes-preview {
+    padding: 14px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .saved-routes-preview h1 {
+    font-size: 21px;
+  }
+  .saved-routes-map {
+    height: clamp(230px, 34dvh, 340px);
+  }
+  .saved-routes-cards {
+    padding-top: 0;
+  }
+  .saved-routes-map-panel .saved-routes-note {
+    display: none;
+  }
+}

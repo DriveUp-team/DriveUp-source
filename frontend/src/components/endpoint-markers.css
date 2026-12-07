@@ -1,0 +1,28 @@
+.route-finish-cloth {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: route-flag-wave 1.8s ease-in-out infinite;
+}
+
+@keyframes route-flag-wave {
+  0%, 50%, 100% { transform: skewY(0deg) scaleX(1); }
+  25% { transform: skewY(8deg) scaleX(.92); }
+  75% { transform: skewY(-8deg) scaleX(.92); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-finish-cloth {
+    animation: none;
+  }
+}
+
+.route-departure-disc {
+  fill: #fff;
+  stroke: #30496a;
+  stroke-width: 1.05;
+  filter: drop-shadow(0 1px 1px rgb(28 40 55 / 20%));
+}
+
+.route-destination-pin {
+  filter: drop-shadow(0 1px 1px rgb(28 40 55 / 28%));
+}

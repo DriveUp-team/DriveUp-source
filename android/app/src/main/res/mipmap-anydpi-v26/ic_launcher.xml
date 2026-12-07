@@ -1,0 +1,11 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/driveup_launcher_icon_background" />
+    <foreground>
+        <inset
+            android:drawable="@drawable/driveup_launcher_mascot"
+            android:insetLeft="-36.4%"
+            android:insetTop="-26.275%"
+            android:insetRight="-36.4%"
+            android:insetBottom="-46.525%" />
+    </foreground>
+</adaptive-icon>

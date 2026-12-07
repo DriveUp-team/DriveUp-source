@@ -1,0 +1,44 @@
+.chick-marker {
+  display: inline-flex;
+  position: relative;
+  line-height: 0;
+  pointer-events: none;
+  vertical-align: middle;
+}
+.chick-sprite {
+  display: block;
+  width: var(--chick-size);
+  height: var(--chick-size);
+  background-size: 400% var(--chick-sheet-height);
+  background-position-x: 0%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  overflow: hidden;
+}
+.chick-marker[data-moving="true"] .chick-sprite {
+  animation: chick-run 0.52s steps(1, end) infinite;
+}
+.chick-marker--uncertain {
+  opacity: 0.55;
+  filter: saturate(0.3);
+}
+@keyframes chick-run {
+  0%,
+  100% {
+    background-position-x: 0%;
+  }
+  25% {
+    background-position-x: 33.333333%;
+  }
+  50% {
+    background-position-x: 66.666667%;
+  }
+  75% {
+    background-position-x: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chick-marker[data-moving="true"] .chick-sprite {
+    animation: none;
+  }
+}

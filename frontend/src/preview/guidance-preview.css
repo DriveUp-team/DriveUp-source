@@ -1,0 +1,481 @@
+.guidance-preview {
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  padding: 16px;
+  color: #242c32;
+  background: #f7f7f1;
+  box-sizing: border-box;
+}
+.guidance-preview-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.guidance-preview-header button {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: white;
+  font-size: 22px;
+}
+.guidance-preview-header > div {
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.guidance-preview-header .guidance-finish {
+  width: auto;
+  margin-left: auto;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: #e8f3ff;
+  color: #2455af;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.guidance-preview-header h1 {
+  font-size: 18px;
+  font-weight: 700;
+}
+.guidance-preview-header p {
+  font-size: 12px;
+  color: #6a736d;
+  margin-top: 4px;
+}
+.guidance-state {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 84px;
+  padding: 15px;
+  background: #254c3c;
+  color: white;
+  border-radius: 20px;
+}
+.guidance-state-icon {
+  font-size: 32px;
+  min-width: 32px;
+  text-align: center;
+}
+.guidance-state h2 {
+  font-size: 17px;
+  font-weight: 700;
+}
+.guidance-state p {
+  margin-top: 5px;
+  font-size: 12px;
+  opacity: 0.88;
+  line-height: 1.5;
+}
+.guidance-state--locating,
+.guidance-state--rerouting {
+  background: #455976;
+}
+.guidance-state--offline {
+  background: #7d4b32;
+  flex-wrap: wrap;
+}
+.guidance-state button {
+  background: white;
+  color: #683c29;
+  border-radius: 12px;
+  padding: 10px;
+  min-height: 44px;
+  font-size: 13px;
+}
+.guidance-map-wrap {
+  margin-top: 10px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #eef2e9;
+  position: relative;
+  border: 1px solid #dfe5d9;
+}
+.guidance-canvas {
+  width: 100%;
+  height: clamp(240px, 38dvh, 370px);
+  display: block;
+}
+.guidance-source {
+  display: block;
+  padding: 8px 12px;
+  font-size: 11px;
+  color: #637365;
+  background: #f9faf4;
+}
+.guidance-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 0 12px;
+}
+.guidance-summary strong {
+  font-size: 28px;
+  font-weight: 700;
+  display: block;
+}
+.guidance-summary span {
+  display: block;
+  color: #6a736d;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.guidance-play {
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: #3466c3;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+}
+.guidance-play:disabled {
+  background: #dce1e4;
+  color: #6c7479;
+}
+.guidance-progress {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #637365;
+  gap: 8px;
+}
+.guidance-progress input {
+  width: 100%;
+  accent-color: #3466c3;
+  min-height: 44px;
+}
+.guidance-scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+  border: 0;
+  padding: 0;
+}
+.guidance-scenarios legend {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #637365;
+}
+.guidance-scenarios button {
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 1px solid #dce3d8;
+  border-radius: 12px;
+  background: white;
+  font-size: 12px;
+}
+.guidance-scenarios button[aria-pressed="true"] {
+  background: #e1ebf9;
+  border-color: #3466c3;
+  color: #2455af;
+}
+
+/* The browser preview uses the navigation screen's map/status/control layout.
+   Keep the route and replay controls visible together, even on a short phone. */
+.guidance-preview--web {
+  display: grid;
+  grid-template-rows: auto minmax(120px, 1fr) auto;
+  gap: 10px;
+  max-width: none;
+  height: var(--app-viewport-height, 100dvh);
+  min-height: 580px;
+  padding: 12px 12px max(12px, env(safe-area-inset-bottom));
+  margin: 0;
+  color: #191f28;
+  background: #f2f4f6;
+}
+.guidance-preview--web .guidance-top {
+  min-width: 0;
+}
+.guidance-preview--web .guidance-preview-header {
+  margin-bottom: 8px;
+  padding: 6px 8px;
+  border-radius: 18px;
+  background: #fffffff5;
+  box-shadow: 0 2px 10px #1018280d;
+}
+.guidance-preview--web .guidance-preview-header h1 {
+  font-size: 16px;
+}
+.guidance-preview--web .guidance-preview-header p {
+  color: #6b7684;
+  font-size: 11px;
+}
+.guidance-preview--web .guidance-state {
+  min-height: 64px;
+  padding: 12px;
+  border-radius: 18px;
+  background: #26466c;
+  box-shadow: 0 6px 22px #1018281c;
+}
+.guidance-preview--web .guidance-state--locating,
+.guidance-preview--web .guidance-state--rerouting {
+  background: #4e5968;
+}
+.guidance-preview--web .guidance-state--offline {
+  background: #8b482c;
+}
+.guidance-preview--web .guidance-state h2 {
+  font-size: 15px;
+}
+.guidance-preview--web .guidance-state-icon {
+  font-size: 26px;
+}
+.guidance-preview--web .guidance-map-wrap {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+}
+.guidance-preview--web .guidance-canvas {
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+.guidance-preview--web .guidance-source {
+  justify-self: start;
+  padding: 5px 10px;
+  border-radius: 100px;
+  color: #4e5968;
+  background: #fffffff2;
+  font-size: 10px;
+}
+.guidance-preview--web .guidance-controls {
+  min-width: 0;
+  max-height: 42dvh;
+  overflow-y: auto;
+  padding: 12px 14px 4px;
+  border-radius: 22px;
+  background: #fffffff5;
+  box-shadow: 0 6px 22px #1018281c;
+}
+.guidance-preview--web .guidance-summary {
+  padding: 0 0 10px;
+  gap: 8px;
+}
+.guidance-preview--web .guidance-summary strong {
+  font-size: 24px;
+}
+.guidance-preview--web .guidance-summary span,
+.guidance-preview--web .guidance-progress,
+.guidance-preview--web .guidance-test-controls summary {
+  color: #6b7684;
+}
+.guidance-preview--web .guidance-play:not(:disabled) {
+  background: #3182f6;
+}
+.guidance-preview--web .guidance-progress input {
+  accent-color: #3182f6;
+}
+.guidance-preview--web .guidance-test-controls {
+  overflow: visible;
+}
+.guidance-preview--web .guidance-scenarios {
+  margin: 0 0 8px;
+}
+.guidance-preview--web .guidance-test-controls summary {
+  padding: 8px 0;
+  min-height: 44px;
+}
+@media (min-width: 600px) and (max-height: 550px), (min-width: 1024px) {
+  .guidance-preview--web {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 34%);
+    grid-template-rows: auto minmax(120px, 1fr);
+    min-height: 340px;
+    gap: 10px 16px;
+  }
+  .guidance-preview--web .guidance-top {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .guidance-preview--web .guidance-map-wrap {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .guidance-preview--web .guidance-controls {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: end;
+    max-height: 100%;
+    overflow-y: auto;
+  }
+}
+
+.guidance-map-placeholder {
+  min-height: 0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 24px;
+  background: #edf1f8;
+  container-type: size;
+}
+.guidance-preview-chick {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.guidance-placeholder-copy {
+  position: absolute;
+  top: calc(50% + 40px);
+  left: 20px;
+  right: 20px;
+  text-align: center;
+  color: #4e5968;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.guidance-placeholder-copy strong {
+  color: #333d4b;
+}
+@container (max-height: 200px) {
+  .guidance-placeholder-copy {
+    display: none;
+  }
+}
+@media (max-height: 550px) {
+  .guidance-placeholder-copy {
+    top: auto;
+    bottom: 4px;
+    font-size: 11px;
+  }
+  .guidance-placeholder-copy strong {
+    display: none;
+  }
+}
+
+.guidance-preview--native {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  height: var(--app-viewport-height, 100dvh);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+}
+.guidance-preview--native .guidance-map-wrap {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.guidance-centered-chick {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  filter: drop-shadow(0 3px 2px #26352944);
+}
+.guidance-preview--native .guidance-top {
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  right: 12px;
+  top: 12px;
+  max-height: 39%;
+  overflow-y: auto;
+}
+.guidance-preview--native .guidance-preview-header {
+  background: #fffffff2;
+  padding: 8px;
+  border-radius: 18px;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 12px #243c3920;
+}
+.guidance-preview--native .guidance-state {
+  min-height: 64px;
+  padding: 12px 15px;
+  border-radius: 18px;
+}
+.guidance-preview--native .guidance-state h2 {
+  font-size: 16px;
+}
+.guidance-preview--native .guidance-state-icon {
+  font-size: 27px;
+}
+.guidance-preview--native .guidance-controls {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0 16px 8px;
+  border-radius: 24px 24px 0 0;
+  background: #fffffff5;
+  box-shadow: 0 -3px 20px #243c3920;
+  max-height: 43%;
+  overflow-y: auto;
+}
+.guidance-preview--native .guidance-summary {
+  padding: 14px 0 8px;
+}
+.guidance-preview--native .guidance-summary strong {
+  font-size: 25px;
+}
+.guidance-preview--native .guidance-source {
+  display: none;
+}
+.guidance-camera-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+.guidance-camera-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 5px 14px;
+  background: #edf2f6;
+  border-radius: 12px;
+  font-size: 13px;
+  color: #31527a;
+}
+.guidance-camera-controls button:disabled {
+  opacity: 0.4;
+}
+.guidance-test-controls summary {
+  padding: 10px 0;
+  cursor: pointer;
+  font-size: 12px;
+  color: #637365;
+  min-height: 44px;
+}
+@media (max-height: 550px) {
+  .guidance-preview--native .guidance-summary {
+    padding: 7px 0 3px;
+  }
+  .guidance-preview--native .guidance-preview-header p {
+    display: none;
+  }
+}
+@media (max-height: 550px) and (min-width: 600px) {
+  .guidance-preview--native .guidance-top {
+    right: 62%;
+    max-height: calc(100% - 24px);
+  }
+  .guidance-preview--native .guidance-controls {
+    left: 62%;
+    top: 12px;
+    bottom: 12px;
+    max-height: calc(100% - 24px);
+    border-radius: 18px;
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "generator": "built-in image_gen",
+  "date": "2026-11-01",
+  "reference": "search.png",
+  "asset": "chick-run-directions.png",
+  "size": [
+    887,
+    1774
+  ],
+  "grid": {
+    "columns": 4,
+    "rows": 8
+  },
+  "animation": {
+    "frames": 4,
+    "cycleMs": 520
+  },
+  "camera": "fixed elevated overhead, rear view when facing north",
+  "directions": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW"
+  ],
+  "sourceRows": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    3,
+    2,
+    1
+  ],
+  "mirrorX": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true
+  ],
+  "prompt": "Create one 4-column by 8-row transparent sprite sheet of the existing chunky pixel-art yellow chick, dark outline, orange feet/beak, tiny crest, without map or props. Fixed elevated 55-degree camera. Rows N, NE, E, SE, S, SW, W, NW; each has a four-frame run cycle with alternating feet and flapping wings, fixed scale and foot anchor. Equal square cells, transparent margins, no text/grid/shadows.",
+  "revisionPrompt": "Preserve the sprite sheet and identity. Correct southeast to front-right three-quarter with beak right of center, southwest to front-left three-quarter with both eyes visible. Keep other directions, frame alignment and transparent background."
+}

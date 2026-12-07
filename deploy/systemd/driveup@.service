@@ -1,0 +1,23 @@
+[Unit]
+Description=DriveUp team demonstration (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=driveup
+Group=driveup
+WorkingDirectory=/opt/driveup
+ExecStart=/opt/driveup/backend/.venv/bin/python /opt/driveup/deploy/launch.py %i
+StateDirectory=driveup
+Environment=DRIVEUP_STATE_DIR=/var/lib/driveup
+Environment=PYTHONDONTWRITEBYTECODE=1
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

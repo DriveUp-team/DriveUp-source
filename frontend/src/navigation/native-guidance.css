@@ -1,0 +1,78 @@
+.connected-finish-error {
+  margin: 6px 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff3df;
+  color: #784518;
+}
+.connected-guidance .guidance-controls {
+  max-height: 43%;
+  overflow-y: auto;
+}
+.connected-guidance .guidance-top {
+  max-height: 39%;
+  overflow-y: auto;
+}
+.connected-guidance .guidance-state h2 {
+  overflow-wrap: anywhere;
+}
+.connected-guidance .guidance-summary > span {
+  font-size: 11px;
+  color: #66736a;
+  text-align: right;
+}
+.connected-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.connected-actions button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #e6eef8;
+  color: #264975;
+  font-size: 13px;
+  font-weight: 600;
+}
+.connected-actions button:disabled {
+  opacity: 0.45;
+}
+.connected-voice,
+.connected-boundary {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #58675e;
+  margin: 6px 0;
+}
+.lane-preparation {
+  margin-top: 6px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #fff5d7;
+  color: #654c19;
+}
+.lane-preparation strong {
+  font-size: 13px;
+}
+.lane-preparation p {
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 3px;
+}
+@media (max-height: 550px) and (min-width: 600px) {
+  .connected-guidance .guidance-state {
+    display: flex;
+  }
+  .connected-guidance .guidance-top {
+    right: 62%;
+    max-height: 90%;
+  }
+  .connected-guidance .guidance-controls {
+    left: 62%;
+    top: 12px;
+    max-height: calc(100% - 24px);
+    border-radius: 18px;
+  }
+}

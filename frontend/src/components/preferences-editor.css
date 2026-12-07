@@ -1,0 +1,146 @@
+.preferences-editor {
+  min-height: 100dvh;
+  padding: 0 22px max(24px, env(safe-area-inset-bottom));
+  color: #192434;
+  background: #fff;
+  word-break: keep-all;
+}
+.pref-page-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 60px;
+  margin: 0 -8px 20px;
+}
+.pref-page-header h1 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 730;
+  letter-spacing: -0.04em;
+}
+.pref-page-header h1 + * {
+  margin-left: auto;
+}
+.pref-settings-form {
+  display: grid;
+  gap: 24px;
+}
+.preferences-editor h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 680;
+  color: #315b9f;
+}
+.pref-burden h2 {
+  padding-bottom: 8px;
+}
+.pref-setting-row {
+  border-bottom: 1px solid #e3e8ef;
+}
+.pref-setting-trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 9px;
+  min-height: 56px;
+  padding: 10px 5px 10px 0;
+  text-align: left;
+}
+.pref-setting-trigger[aria-expanded="true"] .pref-setting-value {
+  background: #e7f0ff;
+  color: #2355a9;
+}
+.pref-setting-name {
+  flex: 1;
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 620;
+}
+.pref-setting-name small {
+  display: block;
+  color: #5e6a7b;
+  font-size: 12px;
+  font-weight: 460;
+}
+.pref-setting-value {
+  border-radius: 8px;
+  padding: 4px 8px;
+  background: #f0f4f8;
+  color: #40546c;
+  font-size: 14px;
+  font-weight: 590;
+}
+.pref-setting-menu {
+  display: grid;
+  gap: 1px;
+  margin-bottom: 10px;
+  padding: 5px;
+  border: 1px solid #dbe5f1;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 4px 16px rgb(32 57 92 / 8%);
+}
+.pref-time {
+  padding: 16px;
+  border-radius: 16px;
+  background: #edf4ff;
+}
+.pref-time-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 680;
+}
+.pref-time-field {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  width: 82px;
+  min-height: 44px;
+  border-radius: 10px;
+  background: #fff;
+}
+.pref-time-input {
+  width: 100%;
+  min-width: 0;
+  padding-left: 7px;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: #2253aa;
+  text-align: center;
+}
+.pref-time-input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.pref-time-unit {
+  padding-right: 12px;
+  color: #536783;
+  font-size: 13px;
+}
+.pref-time-hint,
+.pref-storage-note {
+  color: #546173;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.pref-time-hint {
+  margin: 8px 0 0;
+}
+.pref-storage-note {
+  margin: 10px 0 0;
+  text-align: center;
+}
+.preferences-editor :is(button, input):focus-visible {
+  outline: 2px solid #2456af;
+  outline-offset: 2px;
+}
+@media (max-width: 350px) {
+  .preferences-editor {
+    padding-inline: 16px;
+  }
+  .pref-time {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,5 @@
+<resources>
+    <string name="offline_probe_title">DriveUp 통합 안내 오프라인 시험\n합성 경로·위치·시각 / 실제 GPS·지도·도착·보상 아님\n음소거 재생이며 네트워크를 사용하지 않습니다.</string>
+    <string name="offline_probe_stored_title">DriveUp 비공개 저장 안내 시험\n저장 경로·전체 안내 + 모의 위치·시각 / 실제 GPS·실주행 아님\n음소거 재생이며 원본·좌표·안내 문구는 이 화면에 표시하지 않습니다.</string>
+    <string name="offline_probe_status">%1$s · %2$s\n자원 정리 미완료 %3$b\n합성 위치 구독 %4$b · 누적 %5$d\n%6$s\n%7$s</string>
+</resources>

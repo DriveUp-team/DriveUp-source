@@ -1,0 +1,6 @@
+# Android Studio normally creates sdk.dir automatically.
+# Emulator:
+driveup.apiUrl=http://10.0.2.2:8000
+# Physical phone after `adb reverse tcp:8000 tcp:8000`:
+# driveup.apiUrl=http://127.0.0.1:8000
+# Store KAKAO_NATIVE_APP_KEY in the root .env (not in this file).
