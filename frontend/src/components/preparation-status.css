@@ -1,0 +1,158 @@
+.preparation-status {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 24px 20px 36px;
+  border: 1px solid var(--color-line);
+  border-radius: 24px;
+  background: var(--color-panel);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  text-align: center;
+}
+
+.preparation-status-copy {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.preparation-status strong {
+  margin-top: 3px;
+  font-size: 17px;
+}
+
+.preparation-status p {
+  margin: 0;
+  max-width: 132px;
+  justify-self: center;
+  text-wrap: balance;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.welcome-v2[data-preparing] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  max-width: 440px;
+  height: var(--app-viewport-height, 100dvh);
+  background: #fdfaf3;
+  animation: none;
+  overflow: clip;
+}
+
+.welcome-v2[data-preparing] .welcome-illustration {
+  /* The 2:3 illustration settles into solid cream at 92% of its height. */
+  flex: 0 1 auto;
+  width: 100%;
+  aspect-ratio: 1 / 1.38;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.welcome-v2[data-preparing] .welcome-illustration > img {
+  position: absolute;
+  inset: 0;
+  height: calc(100% / 0.92);
+  object-position: center top;
+}
+
+.welcome-v2[data-preparing] .welcome-copy {
+  position: relative;
+  padding-top: clamp(8px, 3dvh, 24px);
+}
+
+.welcome-v2[data-preparing] .welcome-actions {
+  flex: none;
+  width: 100%;
+  margin-top: 0;
+  padding: 10px clamp(16px, 5vw, 24px) max(8px, env(safe-area-inset-bottom));
+  background: transparent;
+}
+
+.welcome-v2[data-preparing] .preparation-status {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  text-align: center;
+}
+
+.welcome-v2[data-preparing] .preparation-status-copy {
+  width: min(100%, 12rem);
+  gap: 2px;
+}
+
+.welcome-v2[data-preparing] .preparation-status strong {
+  margin-top: 0;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.welcome-v2[data-preparing] .preparation-status-copy p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.welcome-v2[data-preparing] .guest-start {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  padding-inline: 14px;
+  text-decoration: none;
+}
+
+.welcome-v2[data-preparing="account"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* Center the status in the lower half of the usable screen. */
+  grid-template-rows: 50% minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+}
+
+.welcome-v2[data-preparing="account"] .welcome-illustration {
+  grid-row: 1 / 3;
+  max-height: calc(100% - 10px);
+}
+
+.welcome-v2[data-preparing="account"] .welcome-actions {
+  grid-row: 3;
+  padding-block: 0;
+}
+
+.preparation-status-indicator {
+  position: relative;
+  display: grid;
+  order: -1;
+}
+
+.preparation-status-indicator > span {
+  width: 28px;
+  height: 28px;
+  border-width: 2.5px;
+}
+
+.preparation-status-indicator img {
+  position: absolute;
+  inset-inline-start: calc(100% + 30px);
+  inset-block-start: 18px;
+  width: 108px;
+  height: 108px;
+  max-width: none;
+  image-rendering: pixelated;
+}
+
+.welcome-v2[data-preparing="account"] .guest-start {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}

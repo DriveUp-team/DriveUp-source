@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.DriveUp.Base" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/driveup_launcher_background</item>
+    </style>
+    <style name="Theme.DriveUp" parent="Theme.DriveUp.Base" />
+</resources>

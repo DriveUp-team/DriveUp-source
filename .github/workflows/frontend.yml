@@ -1,0 +1,44 @@
+name: Frontend checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Lane preparation checks (synthetic data, no provider calls)
+        run: node qa/lane-preparation.cjs
+      - name: Screen and error-state checks
+        run: |
+          DRIVEUP_NATIVE_QA=true pnpm dev > /tmp/driveup-vite.log 2>&1 &
+          VITE_PID=$!
+          trap 'kill "$VITE_PID"' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:5173 >/dev/null && break; sleep 1; done
+          node qa/check.cjs
+          node qa/states.cjs
+          node qa/welcome.cjs
+          node qa/frontend-workflow.cjs
+          node qa/vehicle-motion.cjs
+          node qa/local-integration.cjs
+          node qa/native-guidance-ui.cjs
+          DRIVEUP_GUIDANCE_ONLY=true DRIVEUP_UI_URL=http://127.0.0.1:5173 node qa/native-member-ui.cjs
+          node qa/native-entry.cjs
+          node qa/trip-history-store.cjs
+          node qa/screen-back.cjs
+          node qa/home-position.cjs
+          node qa/license-workbooks.cjs

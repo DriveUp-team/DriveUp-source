@@ -1,0 +1,203 @@
+.secondary-screen.account-screen.account-view {
+  --account-gutter: clamp(16px, 5.65vw, 24px);
+  width: 100%;
+  padding: 23px var(--account-gutter)
+    calc(76px + env(safe-area-inset-bottom, 0px));
+  color: #191f28;
+  background: #fff;
+  font-family: var(--font-sans);
+}
+.secondary-screen.account-view header h1 {
+  margin: 0;
+  font-size: 27px;
+  line-height: 36px;
+  letter-spacing: -0.04em;
+  font-weight: 780;
+}
+.account-view .avatar-profile-link {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(88px, 27vw, 108px) 12px;
+  align-items: center;
+  gap: 7px;
+  margin: 17px 0 0;
+  padding: 14px 18px;
+  min-height: 137px;
+  overflow: hidden;
+  border: 1px solid #dce8f2;
+  border-radius: 18px;
+  background: #edf5fe;
+  color: #191f28;
+  text-align: left;
+}
+.account-view .avatar-profile-link::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(
+      92deg,
+      #edf5fe 12%,
+      rgb(237 245 254 / 93%) 39%,
+      rgb(237 245 254 / 36%) 100%
+    ),
+    url("../assets/avatars/starter-scenery.webp") right 46% / cover;
+}
+.account-avatar-copy {
+  display: grid;
+  justify-items: start;
+  min-width: 0;
+  word-break: keep-all;
+}
+.account-avatar-label {
+  font-size: 12px;
+  font-weight: 650;
+  color: #52647c;
+}
+.account-avatar-copy strong {
+  font-size: 24px;
+  font-weight: 790;
+  line-height: 30px;
+  letter-spacing: -0.04em;
+}
+.account-avatar-caption {
+  margin-top: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3c4c63;
+}
+.account-avatar-xp {
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #2455ae;
+}
+.account-view .avatar-profile-link :is(img, .avatar-art-placeholder) {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.account-view .account-arrow {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: solid #718294;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+  justify-self: end;
+  margin-right: 3px;
+}
+.account-view .avatar-invitation {
+  margin-top: 10px;
+}
+.account-menu {
+  margin-top: 24px;
+}
+.account-menu-group + .account-menu-group {
+  margin-top: 20px;
+}
+.secondary-screen.account-view .account-menu-group h2 {
+  margin: 0 0 5px;
+  color: #526073;
+  font-size: 13px;
+  font-weight: 700;
+}
+.account-menu-group button {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 14px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  border-bottom: 1px solid #e9edf1;
+  background: transparent;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 600;
+}
+.account-menu-group button:last-child {
+  border-bottom-color: transparent;
+}
+.account-menu-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: #eff5fc;
+  color: #315d95;
+}
+.account-menu-group:last-child .account-menu-icon {
+  color: #536477;
+  background: #f2f4f7;
+}
+.account-signout {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: 12px;
+}
+.account-signout button,
+.account-login {
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-weight: 550;
+  border-radius: 8px;
+}
+.account-signout button {
+  color: #b22a38;
+}
+.account-login {
+  margin-bottom: 8px;
+  color: #2455ae;
+}
+.account-view button:focus-visible {
+  outline: 2px solid #2455ae;
+  outline-offset: 2px;
+}
+@media (max-width: 350px), (max-height: 620px) {
+  .secondary-screen.account-screen.account-view {
+    padding-top: 10px;
+  }
+  .secondary-screen.account-view header h1 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+  .account-view .avatar-profile-link {
+    min-height: 94px;
+    padding-block: 6px;
+    margin-top: 8px;
+  }
+  .account-view .avatar-profile-link :is(img, .avatar-art-placeholder) {
+    max-width: 78px;
+    justify-self: center;
+  }
+  .account-menu {
+    margin-top: 12px;
+  }
+  .account-menu-group + .account-menu-group {
+    margin-top: 8px;
+  }
+  .account-menu-group button {
+    min-height: 44px;
+  }
+  .account-signout {
+    padding-top: 2px;
+  }
+}
+@media (min-width: 1024px) {
+  .secondary-screen.account-screen.account-view {
+    padding-bottom: 14px;
+  }
+}
+.native-action[aria-busy="true"] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

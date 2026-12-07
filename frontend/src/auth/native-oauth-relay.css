@@ -1,0 +1,118 @@
+.oauth-return {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  place-items: center;
+  font-family: var(--font-sans);
+  padding: max(20px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
+}
+
+.oauth-return-card {
+  width: min(100%, 408px);
+  padding: clamp(20px, 6vw, 28px);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-panel);
+  box-shadow:
+    0 2px 5px rgb(25 37 59 / 6%),
+    0 14px 32px -18px rgb(25 37 59 / 24%);
+  text-align: center;
+}
+
+.oauth-return-art {
+  display: grid;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 20px;
+  place-items: center;
+  border-radius: 28px;
+  background: var(--color-route-soft);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 90%),
+    inset 0 -2px 0 rgb(117 165 225 / 17%),
+    0 4px 10px -6px rgb(30 92 175 / 30%);
+}
+
+.oauth-return-art .context-mascot {
+  width: 84px;
+  height: 84px;
+  margin: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 3px rgb(29 57 90 / 18%));
+}
+
+.oauth-return-label {
+  margin-bottom: 8px;
+  color: var(--color-sub);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.oauth-return-card h1 {
+  font-family: var(--font-display);
+  font-size: clamp(21px, 6vw, 26px);
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+}
+
+.oauth-return-description {
+  margin: 8px auto 24px;
+  color: var(--color-sub);
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.oauth-return-card .primary-action {
+  width: 100%;
+  min-height: 52px;
+  margin-bottom: 4px;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: normal;
+  word-break: keep-all;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.oauth-return-card .primary-action:not(:disabled) {
+  border-color: #1c61c9;
+  background: var(--color-route);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 30%),
+    0 4px 0 #154ca2,
+    0 8px 14px -6px rgb(24 81 177 / 50%);
+  transition:
+    transform 140ms ease-out,
+    box-shadow 140ms ease-out;
+}
+
+@media (hover: hover) {
+  .oauth-return-card .primary-action:not(:disabled):hover {
+    background: #1b64da;
+  }
+}
+
+.oauth-return-card .primary-action:not(:disabled):active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 24%),
+    0 1px 0 #154ca2,
+    0 3px 7px -4px rgb(24 81 177 / 42%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oauth-return-card .primary-action:not(:disabled) {
+    transition: none;
+  }
+
+  .oauth-return-card .primary-action:not(:disabled):active {
+    transform: none;
+  }
+}

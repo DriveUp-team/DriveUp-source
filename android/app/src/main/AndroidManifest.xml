@@ -1,0 +1,21 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:label="DriveUp" android:icon="@mipmap/ic_launcher" android:theme="@style/Theme.DriveUp" android:allowBackup="false" android:usesCleartextTraffic="false">
+        <activity android:name=".MainActivity" android:exported="false" />
+        <activity android:name=".NativeOAuthCallbackActivity"
+            android:enabled="${androidOAuthEnabled}"
+            android:exported="true" android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="${androidOAuthHost}"
+                    android:path="/auth/android/callback" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".DesignPreviewActivity" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity>
+    </application>
+</manifest>

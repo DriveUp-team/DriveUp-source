@@ -1,0 +1,25 @@
+/* Interaction only. Each screen owns its button colors, shape, depth and pressed state. */
+#root [data-action] {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:where(button, a, summary)[data-action]:not(
+    :where(.action-label, .social-login)
+  ) {
+  min-height: 44px;
+}
+
+#root [data-action="icon"] {
+  min-width: 44px;
+}
+
+#root [data-action]:disabled {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root [data-action] {
+    transition: none;
+  }
+}

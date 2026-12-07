@@ -1,0 +1,21 @@
+.member-history-screen {
+  padding: 20px 18px 32px;
+  min-width: 0;
+}
+.member-history-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.member-history-header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+.member-history-list {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}

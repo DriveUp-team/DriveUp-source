@@ -1,0 +1,16 @@
+name: Backend checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          if [ -f backend/uv.lock ]; then uv sync --project backend --locked; else uv sync --project backend; fi
+      - run: uv run --project backend pytest backend/tests -q

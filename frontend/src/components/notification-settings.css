@@ -1,0 +1,148 @@
+.notification-settings {
+  min-height: 100dvh;
+  padding: 0 22px max(28px, env(safe-area-inset-bottom));
+  background: #fff;
+  color: #192434;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.notification-settings header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 60px;
+  margin: 0 -8px 20px;
+}
+.notification-settings h1 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 730;
+  letter-spacing: -0.04em;
+}
+.settings-group + .settings-group {
+  margin-top: 25px;
+}
+.notification-settings h2 {
+  margin: 0;
+  padding-bottom: 7px;
+  color: #315b9f;
+  font-size: 15px;
+  font-weight: 680;
+}
+.notification-options {
+  border-bottom: 1px solid #e3e8ef;
+}
+.notification-options button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 70px;
+  padding: 11px 2px 11px 0;
+  text-align: start;
+}
+.notification-options button + button {
+  border-top: 1px solid #e3e8ef;
+}
+.notification-options button:focus-visible {
+  outline: 2px solid #2456af;
+  outline-offset: 2px;
+}
+.notification-options button:disabled {
+  opacity: 0.65;
+}
+.settings-device-note {
+  margin: 24px 0 0;
+  color: #586777;
+  font-size: 13px;
+}
+@media (max-width: 350px) {
+  .notification-settings {
+    padding-inline: 16px;
+  }
+}
+.notification-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  background: #e8f3ff;
+  color: #3567bf;
+  border-radius: 11px;
+}
+.notification-copy {
+  flex: 1;
+  min-width: 0;
+}
+.notification-copy strong {
+  font-size: 16px;
+  font-weight: 650;
+}
+.notification-copy > span {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #4e5968;
+}
+.notification-switch {
+  display: flex;
+  align-items: center;
+  width: 42px;
+  height: 26px;
+  padding: 2px;
+  flex: none;
+  border-radius: 14px;
+  border: 1px solid #607187;
+  background: #748196;
+}
+.notification-switch > span {
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 140ms ease;
+}
+.notification-options [aria-checked="true"] .notification-switch {
+  background: var(--color-route);
+  border-color: var(--color-route);
+}
+.notification-options [aria-checked="true"] .notification-switch > span {
+  transform: translateX(16px);
+}
+.notifications-error {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #fff2ef;
+  color: #852f35;
+  font-size: 14px;
+}
+.notifications-error button {
+  margin-top: 8px;
+}
+/* The notice takes up a row in the result screen; nothing floats over the map. */
+.trip-notification {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: #fff;
+  color: #3567bf;
+  font-size: 14px;
+  font-weight: 600;
+}
+.trip-notification [role="status"] {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  .notification-switch > span {
+    transition: none;
+  }
+}

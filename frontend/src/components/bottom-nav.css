@@ -1,0 +1,211 @@
+.app-shell .app-nav.flowing-nav {
+  position: fixed;
+  z-index: 20;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  height: calc(62px + env(safe-area-inset-bottom, 0px));
+  padding: 6px 9px calc(6px + env(safe-area-inset-bottom, 0px));
+  gap: 4px;
+  background: var(--color-panel);
+  border-top: 1px solid var(--color-line);
+  box-shadow: 0 -5px 18px rgb(16 24 40 / 6%);
+}
+
+.app-shell .app-nav.flowing-nav button {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 2px;
+  border-radius: 100px;
+  color: var(--color-sub);
+}
+
+.app-shell .app-nav.flowing-nav[data-hide-license] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.app-shell .app-nav.flowing-nav button[aria-current="page"] {
+  color: #2455af;
+}
+
+.license-nav-hint {
+  position: absolute;
+  bottom: calc(100% + 1px);
+  left: 62.5%;
+  transform: translateX(-25%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 19px;
+  padding: 0 5px 0 8px;
+  border-radius: 7px;
+  background: #2455af;
+  color: #fff;
+  box-shadow: 0 2px 8px rgb(36 85 175 / 20%);
+  font: 650 11px/1 var(--font-sans);
+  white-space: nowrap;
+}
+
+.license-nav-hint::after {
+  position: absolute;
+  top: 100%;
+  left: calc(25% - 4px);
+  border: 4px solid transparent;
+  border-top-color: #2455af;
+  content: "";
+}
+
+.app-shell .app-nav.flowing-nav .license-nav-hint button {
+  min-width: 18px;
+  min-height: 19px;
+  padding: 0;
+  color: inherit;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.license-nav-hint button::after {
+  position: absolute;
+  /* Keep the close target between the route button and the tab buttons. */
+  inset: 0 -12px -5px -5px;
+  content: "";
+}
+
+.flowing-nav-motion {
+  pointer-events: none;
+  position: absolute;
+  inset: 1px 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: 100px;
+  --tail-position: 12%;
+  --pill-origin: 65%;
+}
+
+.flowing-nav[data-flow-direction="left"] .flowing-nav-motion {
+  --tail-position: 88%;
+  --pill-origin: 35%;
+}
+
+.flowing-nav-pill,
+.flowing-nav-droplet {
+  position: absolute;
+  border-radius: 100px;
+  background: var(--color-route-soft);
+}
+
+.flowing-nav-pill {
+  inset: 0;
+  transform-origin: var(--pill-origin) center;
+}
+
+.flowing-nav-droplet {
+  inset: 50% auto auto 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  opacity: 0;
+  background: color-mix(
+    in srgb,
+    var(--color-route) 38%,
+    var(--color-route-soft)
+  );
+}
+
+.flowing-nav-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.flowing-nav-content svg {
+  flex: none;
+}
+
+.flowing-nav-label {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.flowing-nav[data-flow-direction] .flowing-nav-pill {
+  animation: flowing-tab-stretch 420ms both;
+}
+
+.flowing-nav[data-flow-direction] .flowing-nav-droplet {
+  animation: flowing-tab-droplet 310ms 30ms ease-out both;
+}
+
+.flowing-nav[data-flow-direction] .flowing-nav-label {
+  animation: flowing-tab-label 210ms 105ms ease-out both;
+}
+
+@keyframes flowing-tab-stretch {
+  0% {
+    transform: scaleX(0.49) scaleY(0.85);
+    animation-timing-function: ease-out;
+  }
+  23% {
+    transform: scaleX(0.63) scaleY(0.89);
+    animation-timing-function: cubic-bezier(0.24, 0.83, 0.35, 1);
+  }
+  42% {
+    transform: scaleX(1.08) scaleY(0.93);
+  }
+  68% {
+    transform: scaleX(0.96) scaleY(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes flowing-tab-droplet {
+  0% {
+    left: var(--tail-position);
+    transform: scale(0.55);
+    opacity: 0;
+  }
+  18% {
+    left: var(--tail-position);
+    transform: scale(1);
+    opacity: 1;
+  }
+  75%,
+  100% {
+    left: 50%;
+    transform: scale(0.75);
+    opacity: 0;
+  }
+}
+
+@keyframes flowing-tab-label {
+  from {
+    transform: translateY(3px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-shell aside > .app-nav.flowing-nav {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flowing-nav[data-flow-direction]
+    :is(.flowing-nav-pill, .flowing-nav-droplet, .flowing-nav-label) {
+    animation: none;
+  }
+}

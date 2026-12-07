@@ -1,0 +1,58 @@
+.trip-save-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 22px;
+  background: var(--color-panel);
+  color: var(--color-ink);
+}
+
+.trip-save-status-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-route-soft);
+  color: var(--color-route);
+}
+
+.trip-save-status-icon {
+  animation: trip-saved-check 200ms ease-out both;
+}
+
+.trip-save-status-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.trip-save-status strong {
+  font-size: 16px;
+}
+
+.trip-save-status p {
+  margin: 4px 0 0;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@keyframes trip-saved-check {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trip-save-status-icon {
+    animation: none;
+  }
+}
